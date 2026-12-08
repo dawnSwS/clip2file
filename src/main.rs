@@ -1,7 +1,6 @@
 #![windows_subsystem = "windows"]
 
 use arboard::Clipboard;
-use rand::Rng;
 use std::env;
 use std::fs::File;
 use std::io::Write;
@@ -26,8 +25,7 @@ fn main() {
         Err(_) => process::exit(1),
     };
 
-    let mut rng = rand::thread_rng();
-    let random_num: u64 = rng.gen();
+    let random_num: u64 = rand::random();
     let digest = md5::compute(random_num.to_string());
     let filename = format!("{:x}.txt", digest);
 

@@ -4,12 +4,12 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
-arboard = "3.4"
-rand = "0.8"
-md5 = "0.7"
+arboard = "*"
+rand = "*"
+md5 = "*"
 
 [build-dependencies]
-winres = "0.1"
+winres = "*"
 
 [profile.release]
 lto = true
@@ -17,3 +17,6 @@ codegen-units = 1
 opt-level = "z"
 panic = "abort"
 strip = true
+
+[lints.clippy]
+wildcard_dependencies = "allow"
